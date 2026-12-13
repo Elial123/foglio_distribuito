@@ -7,7 +7,7 @@ $env:Path = "$erlBin;$rebarBin;$env:Path"
 $erl = (Get-Command erl.exe -ErrorAction Stop).Source
 $rebar = (Get-Command rebar3.cmd -ErrorAction Stop).Source
 $cookie = 'foglio_' + [guid]::NewGuid().ToString('N')
-$workers = @()
+$secondaryNodes = @()
 
 Push-Location $PSScriptRoot
 try {
@@ -17,7 +17,7 @@ try {
     foreach ($name in @('foglio2', 'foglio3')) {
         $arguments = @('-sname', $name, '-setcookie', $cookie, '-pa', "`"$ebin`"",
                        '-noshell', '-s', 'foglio_node', 'start')
-        $workers += Start-Process -FilePath $erl -ArgumentList $arguments -WindowStyle Hidden -PassThru
+        $secondaryNodes += Start-Process -FilePath $erl -ArgumentList $arguments -WindowStyle Hidden -PassThru
     }
     $arguments = @('-sname', 'foglio1', '-setcookie', $cookie, '-pa', $ebin,
                    '-s', 'foglio_node', 'start', '-s', 'foglio_node', 'connect')
@@ -28,8 +28,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Il nodo principale e' terminato con errore ($LASTEXITCODE)." }
 }
 finally {
-    foreach ($worker in $workers) {
-        if (-not $worker.HasExited) { Stop-Process -Id $worker.Id -ErrorAction Stop }
+    foreach ($secondaryNode in $secondaryNodes) {
+        if (-not $secondaryNode.HasExited) { Stop-Process -Id $secondaryNode.Id -ErrorAction Stop }
     }
     Pop-Location
 }
