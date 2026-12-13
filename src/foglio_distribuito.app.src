@@ -1,0 +1,5 @@
+{application, foglio_distribuito,
+ [{description, "Mini foglio di calcolo distribuito"},
+  {vsn, "1.0.0"},
+  {registered, [foglio_store]},
+  {applications, [kernel, stdlib]}]}.
