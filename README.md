@@ -4,6 +4,32 @@ Esempio didattico Erlang/OTP: tre nodi locali (`foglio1`, `foglio2` e
 `foglio3`) memorizzano celle diverse. Le formule leggono anche celle sugli
 altri nodi e vengono ricalcolate a ogni lettura.
 
+## Avvio con WSL (Ubuntu)
+
+Installa Erlang/OTP e rebar3 dentro Ubuntu, non soltanto in Windows:
+
+```bash
+sudo apt update
+sudo apt install erlang rebar3
+```
+
+In PowerShell, apri Ubuntu dalla cartella del progetto:
+
+```powershell
+Set-Location C:\Users\elial\Projects\foglio_distribuito
+wsl -d Ubuntu
+```
+
+Nel terminale Ubuntu avvia la shell Erlang:
+
+```bash
+bash avvia.sh
+```
+
+Attendi il messaggio `Tre nodi pronti` prima di inserire comandi. Per uscire
+digita `q().`: lo script termina anche gli altri due nodi. Non avviare
+contemporaneamente due copie del progetto nella stessa distribuzione WSL.
+
 ## Avvio su Windows
 
 Servono Erlang/OTP e rebar3. Apri PowerShell nella cartella del progetto e lancia:
@@ -49,6 +75,13 @@ powershell -ExecutionPolicy Bypass -File .\avvia.ps1 -Verifica
 
 La seconda verifica avvia tre nodi e controlla distribuzione, formule,
 aggiornamenti, cicli e indisponibilita di un nodo.
+
+Su WSL, esegui invece:
+
+```bash
+rebar3 eunit
+bash avvia.sh --verifica
+```
 
 ## Limiti
 
