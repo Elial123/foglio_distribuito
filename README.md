@@ -73,7 +73,8 @@ rebar3 eunit
 powershell -ExecutionPolicy Bypass -File .\avvia.ps1 -Verifica
 ```
 
-La seconda verifica avvia tre nodi e controlla distribuzione, formule,
+Il primo comando avvia i tests.
+Il secondo avvia tre nodi e controlla distribuzione, formule,
 aggiornamenti, cicli e indisponibilita di un nodo.
 
 Su WSL, esegui invece:
