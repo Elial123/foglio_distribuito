@@ -26,6 +26,11 @@ Nel terminale Ubuntu avvia la shell Erlang:
 bash avvia.sh
 ```
 
+Lo script usa `_build/wsl` per separare i file compilati in WSL da quelli
+compilati su Windows: versioni diverse di Erlang possono produrre file BEAM
+incompatibili. Per eseguire rebar3 direttamente in WSL, usa la stessa
+directory tramite `REBAR_BASE_DIR=_build/wsl`.
+
 Attendi il messaggio `Tre nodi pronti` prima di inserire comandi. Per uscire
 digita `q().`: lo script termina anche gli altri due nodi. Non avviare
 contemporaneamente due copie del progetto nella stessa distribuzione WSL.
@@ -80,7 +85,7 @@ aggiornamenti, cicli e indisponibilita di un nodo.
 Su WSL, esegui invece:
 
 ```bash
-rebar3 eunit
+REBAR_BASE_DIR=_build/wsl rebar3 eunit
 bash avvia.sh --verifica
 ```
 

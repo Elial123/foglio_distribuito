@@ -15,8 +15,9 @@ for command in erl rebar3; do
     fi
 done
 
+export REBAR_BASE_DIR="${REBAR_BASE_DIR:-_build/wsl}"
 rebar3 compile
-ebin="$PWD/_build/default/lib/foglio_distribuito/ebin"
+ebin="$REBAR_BASE_DIR/default/lib/foglio_distribuito/ebin"
 cookie="foglio_$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
 pids=()
 
