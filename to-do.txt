@@ -1,0 +1,7 @@
+- sistemare avvia.sh e raccolta dati -> ELIA
+- sistemare foglio.erl e foglio_db.erl -> LUCA
+- sistemare foglio_store.erl (sarebbe il foglio_server.erl); to_csv/2,3 e from_csv/1,2,3; test applicativi -> ANTONIO
+
+Elia: avvia.sh (e allineamento avvia.ps1), foglio_node.erl (lifecycle, nodedown/recovery), script di benchmark + plot.  
+Luca: foglio.erl (API, validazione, routing/cicli) e interfaccia dati di foglio_db.erl.  
+Antonio: foglio_store.erl, to_csv/2,3, from_csv/1,2,3, test EUnit applicativi
