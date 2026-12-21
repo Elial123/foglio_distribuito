@@ -13,7 +13,10 @@ sudo apt update
 sudo apt install erlang rebar3
 ```
 
-In PowerShell, apri Ubuntu dalla cartella del progetto:
+In PowerShell, spostati nella cartella del progetto e apri Ubuntu. Il percorso
+qui sotto e' un esempio della macchina dello sviluppatore: sostituiscilo con
+la cartella in cui hai clonato il progetto. In alternativa, apri PowerShell
+direttamente nella cartella del progetto e salta il comando `Set-Location`.
 
 ```powershell
 Set-Location C:\Users\elial\Projects\foglio_distribuito
@@ -25,6 +28,9 @@ Nel terminale Ubuntu avvia la shell Erlang:
 ```bash
 bash avvia.sh
 ```
+
+Non e' necessario modificare gli script: `avvia.sh` trova la cartella del
+progetto in base alla propria posizione.
 
 Lo script usa `_build/wsl` per separare i file compilati in WSL da quelli
 compilati su Windows: versioni diverse di Erlang possono produrre file BEAM
