@@ -23,12 +23,12 @@ try {
         $secondaryNodes += Start-Process -FilePath $erl -ArgumentList $arguments -WindowStyle Hidden -PassThru
     }
 
-    # Avvio del nodo principale per connettere i nodi secondari e coordinare la sessione
+    # Avvio del nodo principale per la sessione interattiva
     $arguments = @('-sname', 'foglio1', '-setcookie', $cookie, '-pa', $ebin,
-                   '-s', 'foglio_node', 'start', '-s', 'foglio_node', 'connect')
+                   '-s', 'foglio_node', 'start')
     if ($Verifica) {
         # Questo fa eseguire automaticamente foglio_demo:verifica/0 su foglio1
-        $arguments += @('-noshell', '-s', 'foglio_demo', 'verifica')
+        $arguments += @('-noshell', '-s', 'foglio_node', 'connect', '-s', 'foglio_demo', 'verifica')
     }
     
     # usando una shell interattiva per il nodo principale, qualunque interazione sulla shell visibile

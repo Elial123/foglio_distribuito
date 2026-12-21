@@ -23,7 +23,7 @@ Set-Location C:\Users\elial\Projects\foglio_distribuito
 wsl -d Ubuntu
 ```
 
-Nel terminale Ubuntu avvia la shell Erlang:
+Nel terminale Ubuntu avvia le shell Erlang (serve Windows Terminal):
 
 ```bash
 bash avvia.sh
@@ -37,8 +37,11 @@ compilati su Windows: versioni diverse di Erlang possono produrre file BEAM
 incompatibili. Per eseguire rebar3 direttamente in WSL, usa la stessa
 directory tramite `REBAR_BASE_DIR=_build/wsl`.
 
-Attendi il messaggio `Tre nodi pronti` prima di inserire comandi. Per uscire
-digita `q().`: lo script termina anche gli altri due nodi. Non avviare
+Ogni nodo cerca gli altri in background e riprova se non sono disponibili.
+La shell e' subito utilizzabile, ma le celle sui nodi mancanti non sono
+accessibili. Attendi `Tre nodi pronti` per usare tutte le celle. Lo script apre
+una finestra Windows Terminal per ogni nodo e termina; i nodi rimangono attivi
+indipendentemente. Per fermarli, digita `q().` in ciascuna shell. Non avviare
 contemporaneamente due copie del progetto nella stessa distribuzione WSL.
 
 ## Avvio su Windows
@@ -86,7 +89,7 @@ powershell -ExecutionPolicy Bypass -File .\avvia.ps1 -Verifica
 
 Il primo comando avvia i tests.
 Il secondo avvia tre nodi e controlla distribuzione, formule,
-aggiornamenti, cicli e indisponibilita di un nodo.
+aggiornamenti, cicli, riavvio dello store e indisponibilita di un nodo.
 
 Su WSL, esegui invece:
 
@@ -94,6 +97,19 @@ Su WSL, esegui invece:
 REBAR_BASE_DIR=_build/wsl rebar3 eunit
 bash avvia.sh --verifica
 ```
+
+### Riavvio automatico su WSL
+
+Se una VM Erlang termina in modo inatteso, `heart` riavvia quel nodo in una
+nuova finestra. Il nodo riavvia il proprio archivio e cerca gli altri
+automaticamente. L'avvio interattivo usa il cookie standard `~/.erlang.cookie`,
+condiviso dai nodi Erlang dello stesso utente; `--verifica` non usa `heart`.
+
+L'archivio e' ancora in memoria: il riavvio non recupera le celle perse.
+In caso di crash dello store, un monitor temporaneo lo riavvia senza fermare
+la VM; un arresto normale dello store non viene riavviato.
+Inoltre `heart` non riavvia un singolo processo Erlang e non riavvia WSL o
+il computer. Una chiusura ordinata con `q().` non riavvia il nodo.
 
 ## Limiti
 

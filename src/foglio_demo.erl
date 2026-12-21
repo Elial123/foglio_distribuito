@@ -20,9 +20,20 @@ verifica() ->
         Empty = "ZZ999",
         {error, {empty_cell, Empty}} = foglio:get(Empty),
         [_, _, Third] = Nodes,
+        Store = rpc:call(Third, erlang, whereis, [foglio_store]),
+        true = is_pid(Store),
+        true = rpc:call(Third, erlang, exit, [Store, kill]),
+        NewStore = wait_for_store(Third, Store, 100),
+        true = is_pid(NewStore),
+        {error, {empty_cell, C}} = foglio:get(C),
+        ok = foglio:set(C, 42),
+        {ok, 42} = foglio:get(C),
+        true = rpc:call(Third, erlang, exit, [NewStore, kill]),
+        _ = wait_for_store(Third, NewStore, 100),
+        {error, {empty_cell, C}} = foglio:get(C),
         ok = rpc:call(Third, gen_server, stop, [foglio_store]),
         {error, {node_unavailable, Third, _}} = foglio:get(C),
-        io:format("Verifica completata: celle sui tre nodi, formule, aggiornamenti, cicli e nodo non disponibile.~n"),
+        io:format("Verifica completata: celle sui tre nodi, formule, aggiornamenti, cicli, riavvio e nodo non disponibile.~n"),
         erlang:halt(0)
     catch
         Class:Reason:Stack ->
@@ -34,3 +45,13 @@ cell_for(Node) ->
     hd([Cell || N <- lists:seq(1, 100),
                 Cell <- ["A" ++ integer_to_list(N)],
                 foglio:owner(Cell) =:= {ok, Node}]).
+
+wait_for_store(Node, Previous, Attempts) when Attempts > 0 ->
+    case rpc:call(Node, erlang, whereis, [foglio_store]) of
+        Pid when is_pid(Pid), Pid =/= Previous -> Pid;
+        _ ->
+            timer:sleep(100),
+            wait_for_store(Node, Previous, Attempts - 1)
+    end;
+wait_for_store(Node, _Previous, 0) ->
+    error({store_restart_timeout, Node}).

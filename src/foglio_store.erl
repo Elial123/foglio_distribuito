@@ -1,7 +1,7 @@
 -module(foglio_store).
 -behaviour(gen_server).
 
--export([start/0, init/1, handle_call/3, handle_cast/2, handle_info/2]).
+-export([start/0, start_link/0, init/1, handle_call/3, handle_cast/2, handle_info/2]).
 
 %% Interfaccia pubblica del modulo foglio_store
 %% start/0: avvia il gen_server locale
@@ -14,6 +14,9 @@
 
 start() ->
     gen_server:start({local, ?MODULE}, ?MODULE, [], []).
+
+start_link() ->
+    gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
 
 init([]) ->
     {ok, #{}}.
